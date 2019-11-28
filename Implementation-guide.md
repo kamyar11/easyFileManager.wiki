@@ -173,7 +173,7 @@ After the filemanager is ready you can direct the filemanager to browse a specif
 
 ## Navigating to the previous (parent) directory or state( if internal file operation options are added) after pressing the back button;
 
-The file manager does listen directly for the back button click event; By calling handle_Back_button_pressed_event function the file manager would perform either of these: 
+The file manager does not listen directly for the back button click event; By calling handle_Back_button_pressed_event function the file manager would perform either of these: 
  1. go back to the default state if the file manager choosing a folder for paste operation
  2. unselect all selected file items if any is selected
  3. navigate to the previous ( parent) directory.
