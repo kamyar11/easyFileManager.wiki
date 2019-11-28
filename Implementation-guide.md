@@ -39,7 +39,7 @@ public class MainActivity extends AppCompatActivity implements FileManager_state
                 public void FileItem_onClickListener(File file) {
                     //decide what happens
                     Toast.makeText(getApplicationContext(),"the following "+(file.isFile()==true?"file":"folder")+" has been clicked on:\r\n"+file.getPath(),Toast.LENGTH_SHORT).show();
-                    if(easyFileManager.getFileType(file).contains("image"))efm.show_pic(file);
+                    if(easyFileManager.getFileType(file).contains("image"))easyfilemanager.show_pic(file);
                 }
             });
         }
@@ -104,7 +104,7 @@ Example of adding a new file operation option OptionsBar:
 @Override
 public void onFile_Manager_Ready(easyFileManager fileManager) {
         try {
-            easyfilemanager.add_Option_to_OptionsBar(BitmapFactory.decodeResource(getApplicationContext().getResources(),
+            fileManager.add_Option_to_OptionsBar(BitmapFactory.decodeResource(getApplicationContext().getResources(),
                     R.drawable.my_options_icon_image), new Option_item_events_listener() {
                 @Override
                 public void Option_item_OnClickListener(List<File> selected_Files_list) {
@@ -128,3 +128,6 @@ public void onFile_Manager_Ready(easyFileManager fileManager) {
 
 ```
 
+Example of removing an option:
+
+```
