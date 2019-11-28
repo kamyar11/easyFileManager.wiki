@@ -92,7 +92,7 @@ Developers can add new file operation options to the OptionsBar by calling add_O
 
 Options can be set to become visible only when at least one file or folder is selected; This can be set by passing True for is_available_only_when_files_are_selected;
 
-There are 4 already existing options which perform copy, cut, delete, create new folder operations and their assigned option ids are stored in easyFileManager's static final variables OPTION_COPY_ID, OPTION_CUT_ID, OPTION_DELETE_ID and OPTION_NEW_FOLDER_ID accordingly;
+There are 4 already existing options which perform copy, cut, delete, create new folder operations and their assigned option ids are stored in easyFileManager's static final variables OPTION_COPY_ID, OPTION_CUT_ID, OPTION_DELETE_ID and OPTION_NEW_FOLDER_ID accordingly; you can add the by calling add_common_options_and_operations function after the filemanager fragment is fully commited and brought to view; If these common options are used the File manager might become unavailable at times that user using these options; the state variable can be checked to see whether filemanager is usable or not.
 
 Example of adding a new file operation option OptionsBar:
 
@@ -101,6 +101,7 @@ Example of adding a new file operation option OptionsBar:
 @Override
 public void onFile_Manager_Ready(easyFileManager fileManager) {
         try {
+            // if(fileManager.state==easyFileManager.STATE_BROWSING_DIRS)continue to the following code
             fileManager.add_Option_to_OptionsBar(BitmapFactory.decodeResource(getApplicationContext().getResources(),
                     R.drawable.my_options_icon_image), new Option_item_events_listener() {
                 @Override
