@@ -167,3 +167,29 @@ Example of including all folder name extension except ".thumbnail":
 ```
 easyfilemanager.excluded_folder_extentions_list.add("thumbnails");
 ```
+## Navigating to a directory
+
+After the filemanager is ready you can direct the filemanager to browse a specific diretory by calling navigate_to_directory function and passing the directory file as an argument;
+
+## Navigating to the previous (parent) directory or state( if internal file operation options are added) after pressing the back button;
+
+The file manager does listen directly for the back button click event; By calling handle_Back_button_pressed_event function the file manager would perform either of these: 
+ 1. go back to the default state if the file manager choosing a folder for paste operation
+ 2. unselect all selected file items if any is selected
+ 3. navigate to the previous ( parent) directory.
+
+So this funtion can be called in back pressed event listener like below:
+
+```
+public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_BACK && event.getRepeatCount() == 0) {
+            try {
+                if(easyfilemanager !=null) easyfilemanager.handle_Back_button_pressed_event();
+                return false;
+            } catch (IllegalStateException e) {
+                e.printStackTrace();
+            }
+        }
+        return super.onKeyDown(keyCode, event);
+}
+```
