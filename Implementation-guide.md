@@ -15,21 +15,21 @@ implementation example:
 ```
 
 public class MainActivity extends AppCompatActivity implements FileManager_states_listener {
+    private easyFileManager easyfilemanager = null;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        easyFileManager easyfilemanager = null;
         try {
             easyfilemanager = new easyFileManager(this,"/sdcard",easyFileManager.MODE_SINGLE_FILE_SELECTION, this);
         } catch (Exception e) {
             e.printStackTrace();
         }
-        if(efm!=null) {
-        FragmentTransaction tr = getSupportFragmentManager().beginTransaction();
-        tr.add(R.id.your_filemanager_fragment_view, efm);
-        tr.commit();
-        efm.add_on_FileItem_EventListener(new File_item_evens_listener() {
+        if(easyfilemanager!=null) {
+            FragmentTransaction tr = getSupportFragmentManager().beginTransaction();
+            tr.add(R.id.your_filemanager_fragment_view, easyfilemanager);
+            tr.commit();
+            easyfilemanager.add_on_FileItem_EventListener(new File_item_evens_listener() {
                 @Override
                 public void FileItem_onLongClickListener(File file) {
                     //decide what happens
@@ -63,19 +63,21 @@ implementation example:
 
 ```
 public class MainActivity extends AppCompatActivity implements FileManager_states_listener {
+    private easyFileManager easyfilemanager = null;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        easyFileManager easyfilemanager = null;
         try {
             easyfilemanager = new easyFileManager(this,"/sdcard",easyFileManager.MODE_SINGLE_FILE_SELECTION, this);
         } catch (Exception e) {
             e.printStackTrace();
         }
-        FragmentTransaction tr=getSupportFragmentManager().beginTransaction();
-        tr.add(R.id.Containers_id,easyfilemanager);
-        tr.commit();
+        if(easyfilemanager !=null) {
+            FragmentTransaction tr = getSupportFragmentManager().beginTransaction();
+            tr.add(R.id.linear, easyfilemanager);
+            tr.commit();
+        }
     }
     @Override
     public void onFile_Manager_Ready(easyFileManager fileManager) {
