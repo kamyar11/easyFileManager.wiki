@@ -13,7 +13,6 @@ there are two main modes of file managment:
 implementation example:
 
 ```
-
 public class MainActivity extends AppCompatActivity implements FileManager_states_listener {
     private easyFileManager easyfilemanager = null;
     @Override
@@ -93,8 +92,6 @@ Developers can add new file operation options to the OptionsBar by calling add_O
 
 Options can be set to become visible only when at least one file or folder is selected; This can be set by passing True for is_available_only_when_files_are_selected;
 
-Options can be removed by calling remove_Option_from_OptionsBar and passing the option's id as argument; A list of all the options in the OptionsBar can be acquired by calling get_list_of_option_IDs;
-
 There are 4 already existing options which perform copy, cut, delete, create new folder operations and their assigned option ids are stored in easyFileManager's static final variables OPTION_COPY_ID, OPTION_CUT_ID, OPTION_DELETE_ID and OPTION_NEW_FOLDER_ID accordingly;
 
 Example of adding a new file operation option OptionsBar:
@@ -128,6 +125,8 @@ public void onFile_Manager_Ready(easyFileManager fileManager) {
 
 ```
 
+Options can be removed by calling remove_Option_from_OptionsBar and passing the option's id as argument; A list of all the options in the OptionsBar can be acquired by calling get_list_of_option_IDs;
+
 Example of removing an option:
 
 ```
@@ -140,4 +139,30 @@ Example of removing an option:
             }
         }
 
+```
+
+## Adding icon for certain file extentions
+
+The developer can select the icon for all file extensions except the ones are used for images; The file manager would automatically create a lower quality icon from the image; The icon for each file extension can be selected by calling 
+add_Icon_for_file_type().
+
+```
+        easyfilemanager.add_Icon_for_file_type(BitmapFactory.decodeResource(getResources(),R.drawable.icon_image_for_movies),"mp4");
+        easyfilemanager.add_Icon_for_file_type(BitmapFactory.decodeResource(getResources(),R.drawable.icon_image_for_sounds),"mp3");
+        easyfilemanager.add_Icon_for_file_type(BitmapFactory.decodeResource(getResources(),R.drawable.icon_image_for_movies),"mkv");
+
+```
+
+## Adding and removing file and folder extension filters
+
+Files and folders can be filtered in two ways; either only certain name extensions are allowed or all extensions are allowed but certain are removed; 
+
+Example for excluding all file name extensions except jpg and png:
+```
+easyfilemanager.allowed_file_extentions_list.add("png");
+easyfilemanager.allowed_file_extentions_list.add("jpg");
+```
+Example of including all folder name extension except ".thumbnail":
+```
+easyfilemanager.excluded_folder_extentions_list.add("thumbnails");
 ```
