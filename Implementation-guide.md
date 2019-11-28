@@ -112,6 +112,7 @@ public void onFile_Manager_Ready(easyFileManager fileManager) {
                     for (File file : selected_Files_list) {
                         s=s+file.getName()+" ";
                     }
+                    s=s+"are selected.";
                     Toast.makeText(getApplicationContext(),s,Toast.LENGTH_LONG).show();
                 }
 
@@ -126,3 +127,4 @@ public void onFile_Manager_Ready(easyFileManager fileManager) {
 }
 
 ```
+
