@@ -169,7 +169,9 @@ easyfilemanager.excluded_folder_extentions_list.add("thumbnails");
 ```
 ## Navigating to a directory
 
-After the filemanager is ready you can direct the filemanager to browse a specific diretory by calling navigate_to_directory function and passing the directory file as an argument;
+After the filemanager is ready you can direct the filemanager to browse a specific diretory by calling navigate_to_directory function and passing the directory file as an argument; navigate_to_parent_directory can be called if you want to just navigate to the previous(parent) directory;
+
+
 
 ## Navigating to the previous (parent) directory or state( if internal file operation options are added) after pressing the back button;
 
