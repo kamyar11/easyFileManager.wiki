@@ -55,7 +55,7 @@ public class MainActivity extends AppCompatActivity implements FileManager_state
 2. MODE_REGULAR_FILE_MANAGMENT;
 
    This mode allows the user to browse through files and folders and allows multiple files and folders to be selected;
-   A list of selected files and folders can be accuired by calling get_selected_Files_list() on the easyFileManager instance;
+   A list of selected files and folders can be acquired by calling get_selected_Files_list() on the easyFileManager instance;
 
    This mode has an options bar which allows the developer to define new file operations to be performed when they are clicked on;
 
@@ -87,3 +87,42 @@ public class MainActivity extends AppCompatActivity implements FileManager_state
 
 ```
 
+## Adding file operation option to OptionsBar
+
+Developers can add new file operation options to the OptionsBar by calling add_Option_to_OptionsBar(); Developer must assign a unique id to each option; Adding an option with the same id as another option would override the previous option; This function accepts bitmap as the option's icon;
+
+Options can be set to become visible only when at least one file or folder is selected; This can be set by passing True for is_available_only_when_files_are_selected;
+
+Options can be removed by calling remove_Option_from_OptionsBar and passing the option's id as argument; A list of all the options in the OptionsBar can be acquired by calling get_list_of_option_IDs;
+
+There are 4 already existing options which perform copy, cut, delete, create new folder operations and their assigned option ids are stored in easyFileManager's static final variables OPTION_COPY_ID, OPTION_CUT_ID, OPTION_DELETE_ID and OPTION_NEW_FOLDER_ID accordingly;
+
+Example of adding a new file operation option OptionsBar:
+
+```
+
+@Override
+public void onFile_Manager_Ready(easyFileManager fileManager) {
+        try {
+            easyfilemanager.add_Option_to_OptionsBar(BitmapFactory.decodeResource(getApplicationContext().getResources(),
+                    R.drawable.my_options_icon_image), new Option_item_events_listener() {
+                @Override
+                public void Option_item_OnClickListener(List<File> selected_Files_list) {
+                    String s="";
+                    for (File file : selected_Files_list) {
+                        s=s+file.getName()+" ";
+                    }
+                    Toast.makeText(getApplicationContext(),s,Toast.LENGTH_LONG).show();
+                }
+
+                @Override
+                public void Option_item_OnlongClickListener(List<File> selected_Files_list) {
+
+                }
+            }, "option_id_0",false);
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+}
+
+```
