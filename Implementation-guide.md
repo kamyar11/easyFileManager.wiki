@@ -131,3 +131,13 @@ public void onFile_Manager_Ready(easyFileManager fileManager) {
 Example of removing an option:
 
 ```
+
+        if(easyfileManager.FileManager_is_ready) {
+            try {
+                easyfileManager.remove_Option_from_OptionsBar("option_id_0");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+```
