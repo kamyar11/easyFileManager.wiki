@@ -14,34 +14,72 @@ This page documents and explains public properties of easiFileManager classes an
 
 **Properties:**
 
-* public String SDCARD_Path:
+* public String SDCARD_Path
 
-    The sdcard path of the OS; The default value is "/sdcard".
-* public static final int MODE_SINGLE_FILE_SELECTION=1001;
+    The external storage directory path of the OS; The default value is "/sdcard".
 
-    
-* public static final int MODE_REGULAR_FILE_MANAGMENT =1002;
-* public static final String OPTION_DELETE_ID="DEL";
-* public static final String OPTION_COPY_ID="CPY";
-* public static final String OPTION_MOVE_ID="MV";
-* public static final String OPTION_SHARE_ID="SHARE";
-* public static final String OPTION_PASTE_ID="PASTE";
+* public static final int MODE_SINGLE_FILE_SELECTION
+
+    If passed as the mode the FileManager wouldn't allow selection of multiple files and there is no OptionsBar;
+
+* public static final int MODE_REGULAR_FILE_MANAGMENT
+
+    If passed as the mode the FileManager allows regular file managing; multiple files and folders can be selected; OptionsBar is available and new actions to be performed on selected files can be added as Options;
+
+* public static final String OPTION_DELETE_ID
+
+   Option id of the defualt delete option;
+
+* public static final String OPTION_COPY_ID
+
+   Option id of the defualt copy option;
+
+* public static final String OPTION_MOVE_ID
+
+   Option id of the defualt move option;
+
 * public static final String OPTION_NEW_FOLDER_ID="NEW_FOLDER";
-* public static final String OPTION_NEW_FILE_ID="NEW_FILE";
-* public static final int STATE_BROWSING_DIRS_TO_SELECT_COPY_OR_CUT_DESTINATION=1;
-* public static final int STATE_BROWSING_DIRS=0;
-* public int state=0;
-* public boolean FileManager_is_ready=false;
-* public List<String> allowed_file_extentions_list=new ArrayList<>();
-* public List<String> excluded_file_extentions_list=new ArrayList<>();
-* public List<String> allowed_folder_extentions_list=new ArrayList<>();
-* public List<String> excluded_folder_extentions_list=new ArrayList<>();
+
+   Option id of the defualt new-folder option;
+
+* public static final int STATE_BROWSING_DIRS_TO_SELECT_COPY_OR_CUT_DESTINATION
+
+   If default options are added and the user clicks on copy or move the file manager would navigate to the sdcard directory so the destination folder can be selected; the state property then becomes equal this value;
+
+* public static final int STATE_BROWSING_DIRS
+
+   If state value equals this value it means user is browsing directories;
+
+* public int state
+
+   Holds the state of FileManager
+
+* public boolean FileManager_is_ready
+
+   Holds true if the FileManager fragment is commited and brought to view; otherwise Holds false; Calling methods that interact with UI while this value is false would throw an exception.
+
+* public List<String> allowed_file_extentions_list
+
+   This List contains the only file extensions which are allowd; If it holds any items then no files other than the ones whose extensions match any of this list's items will be displayed; 
+
+* public List<String> allowed_folder_extentions_list
+
+   This List contains the only folder extensions which are allowd; If it holds any items then no folder other than the ones whose extensions match any of this list's items willbe displayed; 
+
+* public List<String> excluded_file_extentions_list
+
+   
+
+* public List<String> excluded_folder_extentions_list
+
+   
+
 
 
 **Methods:**
 
-* public void add_on_FileItem_EventListener(File_item_evens_listener file_item_evens_listener)
-* public void add_Icon_for_file_type(Bitmap icon,String File_Extention)
+* public void add_on_FileItem_EventListener(File_item_evens_listener file_item_evens_listener);
+* public void add_Icon_for_file_type(Bitmap icon,String File_Extention);
 * public easyFileManager(Activity activity, String directory_to_browse, int mode, FileManager_states_listener fileManager_states_listener)throws Exception
 * public void add_common_options_and_operations()
 * public void unselect_all_file_items()throws Exception
