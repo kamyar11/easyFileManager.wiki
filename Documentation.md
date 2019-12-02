@@ -65,12 +65,19 @@ This page documents and explains public properties of easiFileManager classes an
 
 ## File_action_event_listener
 **Methods:**
+* void on_File_about_to_be_processed(File f)
+* void on_Overall_progress_changed(int amount_of_progress_done, int amount_of_all_the_progress)
 
 ## File_item_evens_listener
 **Methods:**
+* void FileItem_onClickListener(File file);
+* void FileItem_onLongClickListener(File file);
 
 ## FileManager_states_listener
 **Methods:**
+* void onFile_Manager_Ready(easyFileManager fileManager);
 
 ## Option_item_events_listener
 **Methods:**
+* void Option_item_OnClickListener(List<File> selected_Files_list);
+* void Option_item_OnlongClickListener(List<File> selected_Files_list);
