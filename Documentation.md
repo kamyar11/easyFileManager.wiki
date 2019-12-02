@@ -38,7 +38,7 @@ This page documents and explains public properties of easiFileManager classes an
 
    Option id of the defualt move option;
 
-* public static final String OPTION_NEW_FOLDER_ID="NEW_FOLDER";
+* public static final String OPTION_NEW_FOLDER_ID="NEW_FOLDER"
 
    Option id of the defualt new-folder option;
 
@@ -60,46 +60,115 @@ This page documents and explains public properties of easiFileManager classes an
 
 * public List<String> allowed_file_extentions_list
 
-   This List contains the only file extensions which are allowd; If it holds any items then no files other than the ones whose extensions match any of this list's items will be displayed; 
+   This List contains the only file extensions which are allowed; If it holds any items then no files other than the ones whose extensions match any of this list's items will be displayed;
 
 * public List<String> allowed_folder_extentions_list
 
-   This List contains the only folder extensions which are allowd; If it holds any items then no folder other than the ones whose extensions match any of this list's items willbe displayed; 
+   This List contains the only folder extensions which are allowed; If it holds any items then no folder other than the ones whose extensions match any of this list's items willbe displayed;
 
 * public List<String> excluded_file_extentions_list
 
-   
+   This List contains the file extensions which are not allowed; If allowed_file_extentions_list holds any items then this list is un-effective;
 
 * public List<String> excluded_folder_extentions_list
 
-   
-
+   This List contains the folder extensions which are not allowed; If allowed_folder_extentions_list holds any items then this list is un-effective;
 
 
 **Methods:**
 
-* public void add_on_FileItem_EventListener(File_item_evens_listener file_item_evens_listener);
-* public void add_Icon_for_file_type(Bitmap icon,String File_Extention);
-* public easyFileManager(Activity activity, String directory_to_browse, int mode, FileManager_states_listener fileManager_states_listener)throws Exception
+* public void add_on_FileItem_EventListener(File_item_evens_listener file_item_evens_listener)
+
+   
+
+* public void add_Icon_for_file_type(Bitmap icon,String File_Extention)
+
+   
+
+* public easyFileManager(Activity activity, String directory_to_browse, int mode, FileManager_states_listener fileManager_states_listener) throws Exception
+
+   
+
 * public void add_common_options_and_operations()
-* public void unselect_all_file_items()throws Exception
+
+   
+
+* public void unselect_all_file_items() throws Exception
+
+   
+
 * public boolean is_file_extention_allowed(File file)
+
+   
+
 * public void navigate_to_parent_directory()
-* public void navigate_to_directory(File f)throws IOException 
+
+   
+
+* public void navigate_to_directory(File f) throws IOException
+
+   
+ 
 * public List<String> get_list_of_option_IDs()
+
+   
+
 * public void show_pic(final File image_File)
-* public void add_folder()throws Exception
+
+   
+
+* public void add_folder() throws Exception
+
+   
+
 * public void add_Option_to_OptionsBar(Bitmap option_icon_bitmap, final Option_item_events_listener option_item_events_listener, String Option_ID, boolean is_available_only_when_files_are_selected)throws Exception
+
+   
+
 * public void remove_Option_from_OptionsBar(String Option_ID)throws Exception
+
+   
+
 * public String get_current_path()
+
+   
+
 * public List<File> get_selected_Files_list()
+
+   
+
 * public void handle_Back_button_pressed_event()
+
+   
+
 * public void show_OptionsBar(boolean b)
+
+   
+
 * public static String getFileType(File file)
+
+   
+
 * public static String get_FileName_Extention(String s)
-* public static File return_nonexisting_file(String dir, String name, String ext) 
+
+   
+
+* public static File return_nonexisting_file(String dir, String name, String ext)
+
+   
+ 
 * public static String add_num_to_name(String name, int i1)
+
+   
+
 * public static void perform_action_on_file_or_folder(File Folder_or_File,File_action_event_listener action)
+
+   
+
+
+   
+
+
 
 ## File_action_event_listener
 **Methods:**
