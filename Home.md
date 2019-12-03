@@ -1,1 +1,1 @@
-Welcome to the easyFileManager wiki!
+Refer to the [Implementation guide](https://github.com/kamyar11/easyFileManager/wiki/Implementation-guide) page or the [Documentaion](https://github.com/kamyar11/easyFileManager/wiki/Documentation).
