@@ -139,23 +139,33 @@ This page documents and explains public properties of easiFileManager classes an
 
 * public void add_folder() throws Exception
 
-   
+   Displays a dialog to input the new folder's name and then adds a new folder with that name.
 
 * public void add_Option_to_OptionsBar(Bitmap option_icon_bitmap, final Option_item_events_listener option_item_events_listener, String Option_ID, boolean is_available_only_when_files_are_selected)throws Exception
 
-   
+   Adds a new option to OptionsBar.
+
+   _option_icon_bitmap:_ Option's icon.
+
+   _option_item_events_listener:_ Event listeners of the option which are called if options is clicked on.
+
+   _Option_ID:_ The option's ID. If an options with the same ID exists, it would be overwriten.
+
+   _is_available_only_when_files_are_selected:_ If set to true, the option would only appear when at least one file or folder is selected.
 
 * public void remove_Option_from_OptionsBar(String Option_ID)throws Exception
 
-   
+   Removes the option with the option id passed as argument.
+
+   _Option_ID:_ the option id which is to be removed.
 
 * public String get_current_path()
 
-   
+   Returns the current directory path being browsed by user.
 
 * public List<File> get_selected_Files_list()
 
-   
+   Returns a list of the files and folders selected by user.
 
 * public void handle_Back_button_pressed_event()
 
