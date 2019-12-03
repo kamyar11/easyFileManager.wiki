@@ -44,7 +44,7 @@ This page documents and explains public properties of easiFileManager classes an
 
 * public static final int STATE_BROWSING_DIRS_TO_SELECT_COPY_OR_CUT_DESTINATION
 
-   If default options are added and the user clicks on copy or move the file manager would navigate to the sdcard directory so the destination folder can be selected; the state property then becomes equal this value;
+   If default options are added and the user clicks on copy or move the file manager would navigate to the sdcard directory so the destination folder can be selected; the state property then becomes equal to this value;
 
 * public static final int STATE_BROWSING_DIRS
 
