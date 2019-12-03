@@ -38,7 +38,7 @@ This page documents and explains public properties of easiFileManager classes an
 
    Option id of the defualt move option;
 
-* public static final String OPTION_NEW_FOLDER_ID="NEW_FOLDER"
+* public static final String OPTION_NEW_FOLDER_ID
 
    Option id of the defualt new-folder option;
 
