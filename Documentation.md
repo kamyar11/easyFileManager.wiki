@@ -79,43 +79,63 @@ This page documents and explains public properties of easiFileManager classes an
 
 * public void add_on_FileItem_EventListener(File_item_evens_listener file_item_evens_listener)
 
-   
+   Adds or overwrites the current FileItem event Listener.
+
+   _file_item_evens_listener_: the FileItem event Listener.
 
 * public void add_Icon_for_file_type(Bitmap icon,String File_Extention)
 
-   
+   Associates an icon with a file extention; file extentions which are reserved for images files will not be associated with any icon; A lower quality of image would be used as icon instead;
+
+   _icon:_ Bitmap of the icon.
+
+   _File_Extention:_ The file extension which would be associated with the icon.
 
 * public easyFileManager(Activity activity, String directory_to_browse, int mode, FileManager_states_listener fileManager_states_listener) throws Exception
 
-   
+   The constructor.
+
+   _activity:_ The activity instance in which the fragment is being created.
+
+   _directory_to_browse:_ The directory path which is going to be browsed.
+
+   _mode:_ The mode of file managment; either MODE_SINGLE_FILE_SELECTION or MODE_REGULAR_FILE_MANAGMENT can be passed.
+
+   _fileManager_states_listener:_ The listener which would be called after the file manager becomes ready.
 
 * public void add_common_options_and_operations()
 
-   
+   Adds common File managing options like copy, cut, delete, new-folder options to the OptionsBar; each of these options can be removed or over-rided later.
 
 * public void unselect_all_file_items() throws Exception
 
-   
+   Un-selects all the files which are currently selected by user.
 
 * public boolean is_file_extention_allowed(File file)
 
-   
+   Returns true if file passed as argument has an extension which is allowed to be displayed;
+
+   _file:_ The file that is to be determined if it extension is allowed.
 
 * public void navigate_to_parent_directory()
 
-   
+   Navigates the FileManager to the parent directory.
 
 * public void navigate_to_directory(File f) throws IOException
 
-   
+   Navigates the FileManager to this folder.
+
+   _file:_ The file that is to be determined if it extension is allowed.
  
 * public List<String> get_list_of_option_IDs()
 
-   
+   Returns a list current options option IDs in OptionsBar.
 
 * public void show_pic(final File image_File)
 
-   
+   Displays the Image passed as file;
+
+   _image_File:_ The file which is to be displayed.
 
 * public void add_folder() throws Exception
 
